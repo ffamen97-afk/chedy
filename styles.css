@@ -1,0 +1,121 @@
+/* Typography Setup */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+    --color-beige: #F5F1EB;
+    --color-burgundy: #7A1E2C;
+    --color-charcoal: #2E2E2E;
+    --color-gold: #C5A059;
+}
+
+body {
+    background-color: var(--color-beige);
+    color: var(--color-charcoal);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-beige);
+}
+::-webkit-scrollbar-thumb {
+    background: #d4cfc9;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-burgundy);
+}
+
+/* Utilities */
+.text-burgundy { color: var(--color-burgundy); }
+.bg-burgundy { background-color: var(--color-burgundy); }
+.border-burgundy { border-color: var(--color-burgundy); }
+
+.text-gold { color: var(--color-gold); }
+
+/* Animations */
+.reveal-text {
+    overflow: hidden;
+    position: relative;
+}
+
+/* Image Hover Effects */
+.project-card {
+    overflow: hidden;
+    position: relative;
+}
+
+.project-card img {
+    transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+.project-overlay {
+    background: linear-gradient(to top, rgba(46, 46, 46, 0.8) 0%, rgba(46, 46, 46, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+/* Button Styling */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.btn-primary:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Form Styles */
+.form-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(46, 46, 46, 0.2);
+    padding: 1rem 0;
+    transition: border-color 0.3s ease;
+}
+
+.form-input:focus {
+    outline: none;
+    border-bottom-color: var(--color-burgundy);
+}
+
+/* Navigation Blur */
+nav {
+    backdrop-filter: blur(10px);
+    background-color: rgba(245, 241, 235, 0.85);
+}
